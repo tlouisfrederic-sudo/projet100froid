@@ -480,6 +480,20 @@ section::before{background:linear-gradient(90deg,transparent,rgba(220,229,236,.2
 .perso .ph.vide{aspect-ratio:16/10}
 .mono{position:absolute;letter-spacing:.04em;inset:0;display:grid;place-items:center;font-family:BSD;font-size:min(30vw,200px);line-height:1;background:linear-gradient(180deg,#FFFFFF 0%,#DCE5EC 38%,#8E9BA7 52%,#E8EEF3 64%,#B9C5CF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.22}
 .perso .ph svg{position:absolute;bottom:22%;left:50%;transform:translateX(-50%);width:70%;opacity:.35}
+
+/* Fondateurs repliables */
+#qui{padding:56px 0}
+.fondateurs{border:0;padding:0;background:none;text-align:center}
+.fondateurs summary{display:block;list-style:none;cursor:pointer;padding:0}
+.fondateurs summary::-webkit-details-marker{display:none}
+.fondateurs summary::after,.fondateurs[open] summary::after{content:none}
+.bouton-qui{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border-radius:999px;border:1px solid rgba(233,240,245,.35);font-weight:700;font-size:17px;color:var(--glace);transition:border-color .25s,background .25s}
+.fondateurs summary:hover .bouton-qui,.fondateurs[open] .bouton-qui{border-color:var(--cuivre);background:rgba(194,122,69,.12)}
+.fondateurs .fleche{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .3s}
+.fondateurs[open] .fleche{transform:translateY(2px) rotate(-135deg)}
+.fondateurs .contenu{text-align:left;padding-top:36px}
+.fondateurs .duo{margin-top:24px}
+@media (prefers-reduced-motion:reduce){.fondateurs .fleche,.bouton-qui{transition:none}}
 </style>
 </head>
 <body>
@@ -492,7 +506,6 @@ section::before{background:linear-gradient(90deg,transparent,rgba(220,229,236,.2
     </a>
     <div class="nav-links">
       <a href="#concept">Le défi</a>
-      <a href="#qui">Qui on est</a>
       <a href="#etapes">Étapes</a>
       <a href="#don">Ton don</a>
       <a href="#jour-j">Le jour J</a>
@@ -526,24 +539,12 @@ section::before{background:linear-gradient(90deg,transparent,rgba(220,229,236,.2
 <section id="concept">
   <div class="wrap">
     <p class="kicker reveal">Le défi</p>
-    <h2 class="reveal">Deux gars de Rouyn.<br>Toute une ville sur la glace.</h2>
-    <p class="lead reveal">Louis-Frédéric Théberge et Logan Guimond courent 100 km sur le lac Osisko gelé. Et ils ne veulent pas les courir seuls : toute la population et les entreprises sont invitées à former des équipes et à faire 100 km avec eux, à relais.</p>
+    <h2 class="reveal">Toute une ville<br>sur la glace.</h2>
+    <p class="lead reveal">Pour les 100 ans de Rouyn-Noranda, la population et les entreprises forment des équipes et courent 100 km à relais sur le lac Osisko gelé. Chaque équipe aide les jeunes d'ici à jouer. Le projet est porté par l'OBNL Jeunesse en mouvement Abitibi-Témiscamingue.</p>
     <div class="trio">
       <div class="stat reveal tilt"><span class="shine"></span><div class="n" data-compte="100" data-suffixe=" km">100 km</div><div class="l">par équipe, à relais, sur un aller-retour de 2,5 km au milieu du lac</div></div>
       <div class="stat reveal tilt"><span class="shine"></span><div class="n">2 à 20</div><div class="l">coureurs par équipe : collègues, amis, famille ou club</div></div>
       <div class="stat reveal tilt"><span class="shine"></span><div class="n" data-compte="100000" data-suffixe=" $">100 000 $</div><div class="l">pour que chaque jeune de Rouyn puisse jouer</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="qui">
-  <div class="wrap">
-    <p class="kicker reveal">Qui on est</p>
-    <h2 class="reveal">Louis et Logan. Deux gars de Rouyn.</h2>
-    <p class="lead reveal">On a grandi dans les arénas de Rouyn. Nos parents se sont battus pour qu'on puisse jouer. Aujourd'hui, c'est à notre tour de faire la même chose pour les jeunes d'ici.</p>
-    <div class="duo">
-      <div class="perso reveal"><div class="ph vide"><span class="mono">LF</span></div><div class="tx"><h3>LOUIS-FRÉDÉRIC, 23 ANS</h3><div class="role">Ancien joueur de hockey junior · Conseiller aux ventes · Étudiant en finance · Marathonien</div><p>Du hockey junior à la course d'endurance, le sport l'a suivi partout. Aujourd'hui, il mène de front la vente, ses études en finance et l'entraînement. Le 13 mars, pour les 100 ans de sa ville, il court 100 km pour que d'autres jeunes d'ici vivent ce que le sport lui a donné.</p></div></div>
-      <div class="perso reveal"><div class="ph vide"><span class="mono">LG</span></div><div class="tx"><h3>LOGAN, 22 ANS</h3><div class="role">Ancien hockeyeur · Conseiller en assurances · Ultramarathonien</div><p>Champion du Marathon du Fjord en 2 h 54 et finisseur de l'ultra-trail de 80 km du Mont Gosford. Au hockey, il a appris qu'on ne gagne jamais seul. Le 13 mars, pour les 100 ans de sa ville, il court 100 km pour que chaque jeune de Rouyn ait sa place dans une équipe.</p></div></div>
     </div>
   </div>
 </section>
@@ -663,6 +664,21 @@ section::before{background:linear-gradient(90deg,transparent,rgba(220,229,236,.2
       <details class="reveal"><summary>Et la sécurité sur la glace ?</summary><p>Le parcours est un aller-retour au milieu du lac, avec des points d'accès tout le long, et on planifie le site avec la Ville de Rouyn-Noranda. Les consignes de sécurité sont envoyées aux capitaines avant l'événement.</p></details>
       <details class="reveal"><summary>Je ne cours pas, mais je veux aider. Comment ?</summary><p>Viens encourager les équipes sur le lac entre 8 h et 16 h, partage l'événement, ou fais un don au moment de l'inscription d'un proche.</p></details>
     </div>
+  </div>
+</section>
+
+<section id="qui">
+  <div class="wrap">
+    <details class="fondateurs reveal">
+      <summary><span class="bouton-qui">Qui on est<span class="fleche" aria-hidden="true"></span></span></summary>
+      <div class="contenu">
+        <p class="lead">On a eu l'idée. Mais 100 Froid, c'est l'affaire de toute la ville : des équipes, des entreprises, des bénévoles et de l'OBNL qui remet l'argent aux jeunes.</p>
+<div class="duo">
+      <div class="perso"><div class="ph vide"><span class="mono">LF</span></div><div class="tx"><h3>LOUIS-FRÉDÉRIC, 23 ANS</h3><div class="role">Conseiller aux ventes · Étudiant en finance</div><p>Il a joué au hockey jusqu'au niveau junior, puis il s'est mis à la course. Aujourd'hui, il travaille comme conseiller aux ventes et étudie en finance. Le 13 mars, il court les 100 km avec Logan.</p></div></div>
+      <div class="perso"><div class="ph vide"><span class="mono">LG</span></div><div class="tx"><h3>LOGAN, 22 ANS</h3><div class="role">Conseiller en assurances</div><p>Il a joué au hockey avant de se mettre à la course de longue distance. Aujourd'hui, il travaille comme conseiller en assurances. Le 13 mars, il court les 100 km avec Louis.</p></div></div>
+    </div>
+      </div>
+    </details>
   </div>
 </section>
 

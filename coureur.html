@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche coureur — 100 Froid</title>
+<meta name="description" content="Chaque coureur de 100 Froid remplit sa fiche avant le 13 mars 2027. Une minute, et ta place sur le lac est confirmée.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+@font-face{font-family:"BSD";src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--nuit:#0B1626;--nuit2:#122238;--glace:#E9F0F5;--cuivre:#C27A45;--cuivre-clair:#E0A16F;--bleu:#8DB0CC;--ligne:rgba(141,176,204,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--nuit);color:var(--glace);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(194,122,69,.22),transparent 70%);pointer-events:none;z-index:-1}
+a{color:var(--cuivre-clair)}
+.wrap{max-width:640px;margin:0 auto;padding:40px 22px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.brand{font-family:BSD,Impact,sans-serif;font-weight:900;font-size:24px;letter-spacing:.12em;text-decoration:none;color:var(--glace)}
+.top a.back{font-size:15px;color:#C9D6E1;text-decoration:none}
+h1{font-family:BSD,Impact,sans-serif;font-weight:900;font-size:clamp(48px,11vw,76px);line-height:.95;letter-spacing:.02em;margin-bottom:16px;background:linear-gradient(180deg,#fff 0%,#C9D6E1 45%,#8DB0CC 60%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#C9D6E1;font-size:18px;margin-bottom:12px}
+.lead b{color:var(--glace)}
+.temps{display:inline-block;font-size:14px;color:var(--bleu);margin-bottom:36px}
+fieldset{border:0;border-top:1px solid var(--ligne);padding:28px 0 8px}
+legend{font-family:BSD,Impact,sans-serif;font-weight:900;font-size:26px;letter-spacing:.04em;padding-right:12px;color:var(--cuivre-clair)}
+.aide{font-size:15px;color:#9FB3C5;margin:-4px 0 18px}
+.ligne2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.ligne2{grid-template-columns:1fr}}
+label.champ{display:block;margin-bottom:18px;font-size:15px;font-weight:600}
+label.champ span.opt{font-weight:400;color:#9FB3C5}
+input[type=text],input[type=tel],input[type=email],select,textarea{display:block;width:100%;margin-top:7px;padding:14px 16px;font:inherit;font-size:17px;color:var(--glace);background:rgba(18,34,56,.85);border:1px solid var(--ligne);border-radius:12px;outline:none;transition:border-color .2s}
+textarea{min-height:84px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8DB0CC 50%),linear-gradient(135deg,#8DB0CC 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+input:focus,select:focus,textarea:focus{border-color:var(--cuivre-clair)}
+.choix{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 20px}
+.choix label{position:relative}
+.choix input{position:absolute;opacity:0}
+.choix span{display:inline-block;padding:11px 16px;border:1px solid var(--ligne);border-radius:999px;font-size:15px;cursor:pointer;transition:all .2s}
+.choix input:checked+span{background:var(--cuivre);border-color:var(--cuivre);color:#fff}
+.choix input:focus-visible+span{outline:2px solid var(--cuivre-clair);outline-offset:2px}
+.q{font-size:15px;font-weight:600}
+label.case{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;font-size:15px;color:#C9D6E1;cursor:pointer}
+label.case input{margin-top:3px;width:20px;height:20px;accent-color:var(--cuivre);flex:none}
+#parent{display:none}
+#parent.vu{display:block}
+button{margin-top:18px;width:100%;padding:18px;border:0;border-radius:999px;background:var(--cuivre);color:#fff;font:inherit;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 10px 30px -10px rgba(194,122,69,.7)}
+button:hover{background:#cf8650}
+.note{font-size:13px;color:#8FA3B5;margin-top:18px}
+.cache{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="./">100 FROID</a><a class="back" href="./">Retour au site</a></div>
+
+  <h1>Ta fiche coureur</h1>
+  <p class="lead">Chaque coureur remplit sa fiche, une seule fois. <b>Pas de fiche, pas de dossard</b> le 13 mars.</p>
+  <p class="temps">Environ 1 minute</p>
+
+  <form name="fiche-coureur" method="POST" action="merci.html" data-netlify="true" netlify-honeypot="piege">
+    <input type="hidden" name="form-name" value="fiche-coureur">
+    <p class="cache"><label>Ne pas remplir <input name="piege"></label></p>
+
+    <fieldset>
+      <legend>Toi</legend>
+      <div class="ligne2">
+        <label class="champ">Prénom<input type="text" name="prenom" autocomplete="given-name" required></label>
+        <label class="champ">Nom<input type="text" name="nom" autocomplete="family-name" required></label>
+      </div>
+      <div class="ligne2">
+        <label class="champ">Cellulaire<input type="tel" name="cellulaire" autocomplete="tel" placeholder="819 555-1234" required></label>
+        <label class="champ">Courriel<input type="email" name="courriel" autocomplete="email" required></label>
+      </div>
+      <label class="champ">Ta ville<input type="text" name="ville" autocomplete="address-level2" placeholder="Rouyn-Noranda" required></label>
+      <p class="q">As-tu 18 ans ou plus le 13 mars 2027 ?</p>
+      <div class="choix" id="age">
+        <label><input type="radio" name="majeur" value="Oui" required><span>Oui</span></label>
+        <label><input type="radio" name="majeur" value="Non"><span>Non</span></label>
+      </div>
+      <div id="parent">
+        <p class="aide">Un parent ou tuteur doit remplir ces champs et accepter la décharge pour toi.</p>
+        <div class="ligne2">
+          <label class="champ">Nom du parent<input type="text" name="parent-nom"></label>
+          <label class="champ">Cellulaire du parent<input type="tel" name="parent-cellulaire"></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ton équipe</legend>
+      <label class="champ">Nom de ton équipe<input type="text" name="equipe" required placeholder="Ex. Thibault Rouyn-Noranda"></label>
+      <label class="champ">Nom de ton capitaine<input type="text" name="capitaine" required></label>
+      <p class="q">Tu prévois faire combien de boucles de 5 km ?</p>
+      <div class="choix">
+        <label><input type="radio" name="boucles" value="1" required><span>1</span></label>
+        <label><input type="radio" name="boucles" value="2"><span>2</span></label>
+        <label><input type="radio" name="boucles" value="3"><span>3</span></label>
+        <label><input type="radio" name="boucles" value="4 et plus"><span>4 et plus</span></label>
+        <label><input type="radio" name="boucles" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label>
+      </div>
+      <p class="q">Tu vas plutôt…</p>
+      <div class="choix">
+        <label><input type="radio" name="rythme" value="Marcher" required><span>Marcher</span></label>
+        <label><input type="radio" name="rythme" value="Jogger"><span>Jogger</span></label>
+        <label><input type="radio" name="rythme" value="Courir"><span>Courir</span></label>
+      </div>
+      <label class="champ">Ton nom sur Strava <span class="opt">(facultatif)</span><input type="text" name="strava" placeholder="Pour qu'on te retrouve dans le club"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>En cas d'urgence</legend>
+      <p class="aide">On ne l'utilise que si quelque chose arrive sur le lac.</p>
+      <div class="ligne2">
+        <label class="champ">Nom de la personne<input type="text" name="urgence-nom" required></label>
+        <label class="champ">Son cellulaire<input type="tel" name="urgence-cellulaire" required></label>
+      </div>
+      <label class="champ">Quelque chose que l'équipe médicale devrait savoir ? <span class="opt">(facultatif)</span><textarea name="medical" placeholder="Ex. allergie grave, épipen sur moi"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pour finir</legend>
+      <label class="champ">Comment as-tu entendu parler de 100 Froid ?
+        <select name="source" required>
+          <option value="">Choisis</option>
+          <option>Mon employeur</option>
+          <option>Un ami ou un collègue</option>
+          <option>Instagram</option>
+          <option>Facebook</option>
+          <option>Strava</option>
+          <option>La radio ou les journaux</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label class="case"><input type="checkbox" name="decharge" value="Acceptée" required><span>J'ai lu et j'accepte la <a href="#" target="_blank">décharge de responsabilité</a>.</span></label>
+      <label class="case"><input type="checkbox" name="photos" value="Oui"><span>J'accepte d'apparaître sur les photos et vidéos de 100 Froid.</span></label>
+      <label class="case"><input type="checkbox" name="textos" value="Oui"><span>J'accepte de recevoir des textos et des courriels de 100 Froid au sujet de l'événement et du club. Je peux me désabonner en tout temps.</span></label>
+      <label class="case"><input type="checkbox" name="benevole" value="Oui"><span>Quelqu'un de mon entourage aimerait être bénévole le 13 mars.</span></label>
+      <button type="submit">Envoyer ma fiche</button>
+      <p class="note">Tes informations servent seulement à organiser 100 Froid. Elles ne sont jamais vendues ni partagées.</p>
+    </fieldset>
+  </form>
+</div>
+<script>
+document.querySelectorAll('input[name=majeur]').forEach(function(r){
+  r.addEventListener('change',function(){
+    var mineur=document.querySelector('input[name=majeur]:checked').value==='Non';
+    var p=document.getElementById('parent');
+    p.classList.toggle('vu',mineur);
+    p.querySelectorAll('input').forEach(function(i){i.required=mineur});
+  });
+});
+</script>
+</body>
+</html>
