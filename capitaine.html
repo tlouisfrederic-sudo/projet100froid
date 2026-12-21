@@ -67,7 +67,7 @@ f.addEventListener('submit',function(ev){
   var e=document.getElementById('equipe').value.trim(), c=document.getElementById('capitaine').value.trim();
   var base=location.href.replace(/capitaine\.html.*$/,'');
   var lien=base+'coureur.html?equipe='+encodeURIComponent(e)+'&capitaine='+encodeURIComponent(c);
-  var msg='Salut la gang ! On est inscrits au 100 Froid le 13 mars sur le lac Osisko 🧊\n\nChaque coureur doit remplir sa fiche (1 minute), sinon pas de dossard :\n'+lien+'\n\nEnsuite, rejoignez le club 100 Froid sur Strava, c\u2019est là que tout se passe avant la course.\n\n'+c;
+  var msg='Salut la gang ! On est inscrits au 100 Froid le 13 mars sur le lac Osisko 🧊\n\nChaque coureur doit remplir sa fiche (1 minute), sinon pas de dossard :\n'+lien+'\n\nEnsuite, rejoignez le club 100 Froid sur Strava, c\u2019est là que tout se passe avant la course :\nhttps://www.strava.com/clubs/2449606\n\n'+c;
   document.getElementById('message').textContent=msg;
   document.getElementById('texto').href='sms:?&body='+encodeURIComponent(msg);
   document.getElementById('resultat').classList.add('vu');
