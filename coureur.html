@@ -51,6 +51,8 @@ button{margin-top:18px;width:100%;padding:18px;border:0;border-radius:999px;back
 button:hover{background:#cf8650}
 .note{font-size:13px;color:#8FA3B5;margin-top:18px}
 .cache{position:absolute;left:-9999px}
+.equipe-banniere{display:inline-block;margin-bottom:14px;padding:10px 16px;border-radius:999px;background:rgba(194,122,69,.15);border:1px solid var(--cuivre);color:var(--glace);font-weight:600;font-size:15px}
+input[readonly]{opacity:.75}
 </style>
 </head>
 <body>
@@ -58,6 +60,7 @@ button:hover{background:#cf8650}
   <div class="top"><a class="brand" href="./">100 FROID</a><a class="back" href="./">Retour au site</a></div>
 
   <h1>Ta fiche coureur</h1>
+  <p class="equipe-banniere" id="banniere" hidden></p>
   <p class="lead">Chaque coureur remplit sa fiche, une seule fois. <b>Pas de fiche, pas de dossard</b> le 13 mars.</p>
   <p class="temps">Environ 1 minute</p>
 
@@ -153,6 +156,14 @@ document.querySelectorAll('input[name=majeur]').forEach(function(r){
     p.querySelectorAll('input').forEach(function(i){i.required=mineur});
   });
 });
+</script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), e=q.get('equipe'), c=q.get('capitaine');
+  if(e){var i=document.querySelector('input[name=equipe]');i.value=e;i.readOnly=true;
+    var b=document.getElementById('banniere');b.textContent='Tu rejoins l\u2019\u00e9quipe '+e;b.hidden=false;}
+  if(c){var k=document.querySelector('input[name=capitaine]');k.value=c;k.readOnly=true;}
+})();
 </script>
 </body>
 </html>

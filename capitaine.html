@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace capitaine — 100 Froid</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+@font-face{font-family:"BSD";src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--nuit:#0B1626;--glace:#E9F0F5;--cuivre:#C27A45;--cuivre-clair:#E0A16F;--bleu:#8DB0CC;--ligne:rgba(141,176,204,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--nuit);color:var(--glace);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(194,122,69,.22),transparent 70%);pointer-events:none;z-index:-1}
+.wrap{max-width:640px;margin:0 auto;padding:40px 22px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.brand{font-family:BSD,Impact,sans-serif;font-weight:900;font-size:24px;letter-spacing:.12em;text-decoration:none;color:var(--glace)}
+.top a.back{font-size:15px;color:#C9D6E1;text-decoration:none}
+h1{font-family:BSD,Impact,sans-serif;font-weight:900;font-size:clamp(48px,11vw,76px);line-height:.95;margin-bottom:16px;background:linear-gradient(180deg,#fff 0%,#C9D6E1 45%,#8DB0CC 60%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#C9D6E1;font-size:18px;margin-bottom:28px}
+ol.etapes{margin:0 0 32px 20px;color:#C9D6E1}
+ol.etapes li{margin-bottom:6px}
+label{display:block;margin-bottom:18px;font-size:15px;font-weight:600}
+input{display:block;width:100%;margin-top:7px;padding:14px 16px;font:inherit;font-size:17px;color:var(--glace);background:rgba(18,34,56,.85);border:1px solid var(--ligne);border-radius:12px;outline:none}
+input:focus{border-color:var(--cuivre-clair)}
+button,.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:12px;padding:17px;border:0;border-radius:999px;background:var(--cuivre);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;text-decoration:none}
+.btn.sec{background:transparent;border:1px solid rgba(233,240,245,.35)}
+#resultat{display:none;margin-top:32px;padding:24px;border:1px solid var(--cuivre);border-radius:18px;background:rgba(194,122,69,.08)}
+#resultat.vu{display:block}
+#resultat h2{font-family:BSD,Impact,sans-serif;font-size:30px;margin-bottom:12px}
+#message{white-space:pre-wrap;font-size:15px;color:#E9F0F5;background:rgba(11,22,38,.7);border-radius:12px;padding:16px;margin-bottom:8px}
+.note{font-size:14px;color:#9FB3C5;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="./">100 FROID</a><a class="back" href="./">Retour au site</a></div>
+  <h1>Espace capitaine</h1>
+  <p class="lead">Ton équipe est inscrite. Il reste une étape : que chaque coureur remplisse sa fiche et rejoigne le club Strava.</p>
+  <ol class="etapes">
+    <li>Écris le nom de ton équipe ci-dessous.</li>
+    <li>On te crée un lien juste pour ton équipe.</li>
+    <li>Envoie-le dans le chat de ton équipe. C'est tout.</li>
+  </ol>
+
+  <form id="f">
+    <label>Nom de ton équipe<input id="equipe" required placeholder="Ex. Thibault Rouyn-Noranda"></label>
+    <label>Ton nom (capitaine)<input id="capitaine" required></label>
+    <button type="submit">Créer le lien de mon équipe</button>
+  </form>
+
+  <div id="resultat" aria-live="polite">
+    <h2>Le message à envoyer à ton équipe</h2>
+    <div id="message"></div>
+    <button type="button" id="copier">Copier le message</button>
+    <a class="btn sec" id="texto" href="#">Envoyer par texto</a>
+    <p class="note">Chaque coureur qui ouvre ce lien arrive sur sa fiche avec le nom de ton équipe déjà rempli. Pas de fiche, pas de dossard le 13 mars.</p>
+  </div>
+</div>
+<script>
+var f=document.getElementById('f');
+f.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var e=document.getElementById('equipe').value.trim(), c=document.getElementById('capitaine').value.trim();
+  var base=location.href.replace(/capitaine\.html.*$/,'');
+  var lien=base+'coureur.html?equipe='+encodeURIComponent(e)+'&capitaine='+encodeURIComponent(c);
+  var msg='Salut la gang ! On est inscrits au 100 Froid le 13 mars sur le lac Osisko 🧊\n\nChaque coureur doit remplir sa fiche (1 minute), sinon pas de dossard :\n'+lien+'\n\nEnsuite, rejoignez le club 100 Froid sur Strava, c\u2019est là que tout se passe avant la course.\n\n'+c;
+  document.getElementById('message').textContent=msg;
+  document.getElementById('texto').href='sms:?&body='+encodeURIComponent(msg);
+  document.getElementById('resultat').classList.add('vu');
+  document.getElementById('copier').onclick=function(){
+    var b=this;
+    (navigator.clipboard?navigator.clipboard.writeText(msg):Promise.reject()).then(function(){b.textContent='Copié !';setTimeout(function(){b.textContent='Copier le message'},2000)}).catch(function(){b.textContent='Sélectionne le texte et copie-le'});
+  };
+  document.getElementById('resultat').scrollIntoView({behavior:'smooth',block:'start'});
+});
+</script>
+</body>
+</html>
