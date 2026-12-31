@@ -7,6 +7,8 @@
 <meta name="description" content="Chaque coureur de 100 Froid remplit sa fiche avant le 13 mars 2027. Une minute, et ta place sur le lac est confirmée.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="theme-color" content="#0B1626">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>
 @font-face{font-family:"BSD";src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -146,7 +148,7 @@ input[readonly]{opacity:.75}
       <label class="case"><input type="checkbox" name="textos" value="Oui"><span>J'accepte de recevoir des textos et des courriels de 100 Froid au sujet de l'événement et du club. Je peux me désabonner en tout temps.</span></label>
       <label class="case"><input type="checkbox" name="benevole" value="Oui"><span>Quelqu'un de mon entourage aimerait être bénévole le 13 mars.</span></label>
       <button type="submit">Envoyer ma fiche</button>
-      <p class="note">Tes informations servent seulement à organiser 100 Froid. Elles ne sont jamais vendues ni partagées.</p>
+      <p class="note">Tes informations servent seulement à organiser 100 Froid. Elles ne sont jamais vendues ni partagées. <a href="confidentialite.html" target="_blank">Politique de confidentialité</a></p>
     </fieldset>
   </form>
 </div>
@@ -168,5 +170,7 @@ document.querySelectorAll('input[name=majeur]').forEach(function(r){
   if(c){var k=document.querySelector('input[name=capitaine]');k.value=c;k.readOnly=true;}
 })();
 </script>
+<footer class="pied"><p>100 Froid · Jeunesse en mouvement Abitibi-Témiscamingue · Rouyn-Noranda<br><a href="mailto:info@le100froid.com">info@le100froid.com</a> · <a href="/confidentialite.html">Politique de confidentialité</a></p></footer>
+<style>.pied{max-width:680px;margin:56px auto 0;padding-top:24px;border-top:1px solid rgba(141,176,204,.18);color:#8DB0CC;font-size:14px;line-height:1.7;text-align:center}.pied a{color:#C9D6E1}</style>
 </body>
 </html>
